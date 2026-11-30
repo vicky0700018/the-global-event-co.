@@ -95,24 +95,26 @@ function Header() {
           className="border-t border-border bg-logo-cream px-4 pb-4 pt-2 lg:hidden"
         >
           <ul className="grid gap-1">
-            {[...NAV, { to: "/packages", label: "Packages & Pricing" } as const, { to: "/blog", label: "Blog & Guides" } as const].map(
-              (item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    activeOptions={{ exact: true }}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/85"
-                    activeProps={{
-                      className:
-                        "block rounded-xl px-4 py-2.5 text-sm font-semibold bg-primary text-primary-foreground",
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ),
-            )}
+            {[
+              ...NAV,
+              { to: "/packages", label: "Packages & Pricing" } as const,
+              { to: "/blog", label: "Blog & Guides" } as const,
+            ].map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  activeOptions={{ exact: true }}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-4 py-2.5 text-sm font-medium text-foreground/85"
+                  activeProps={{
+                    className:
+                      "block rounded-xl px-4 py-2.5 text-sm font-semibold bg-primary text-primary-foreground",
+                  }}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
           <a
             href={telHref(contact.phone)}
@@ -250,7 +252,10 @@ function Footer() {
           <p className="tracking-[0.25em] text-gold">{brand.tagline}</p>
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span>{brand.credit}</span>
-            <Link to="/admin" className="font-semibold text-champagne underline-offset-4 hover:underline">
+            <Link
+              to="/admin"
+              className="font-semibold text-champagne underline-offset-4 hover:underline"
+            >
               Admin Login
             </Link>
           </p>

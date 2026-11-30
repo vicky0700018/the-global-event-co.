@@ -1,23 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CtaBand, pageHead } from "@/components/site/bits";
+import {
+  BeforeAfterSection,
+  HeroSlider,
+  JourneySection,
+  OfferingsSection,
+  StayConnected,
+  StorySection,
+  TestimonialsPreview,
+} from "@/components/site/home";
+import { SiteLayout } from "@/components/site/layout";
+import { siteQueryOptions } from "@/lib/site-query";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(siteQueryOptions),
+  head: () =>
+    pageHead(
+      "The Global Event Management Company — Dream ✦ Plan ✦ Celebrate",
+      "Luxury weddings, destination weddings, corporate events, concerts and celebrations, planned and managed by The Global.",
+      "/",
+    ),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteLayout>
+      <HeroSlider />
+      <StorySection />
+      <OfferingsSection />
+      <BeforeAfterSection />
+      <JourneySection />
+      <TestimonialsPreview />
+      <StayConnected />
+      <CtaBand />
+    </SiteLayout>
   );
 }

@@ -90,7 +90,10 @@ const optionalUrl = z
   .string()
   .trim()
   .max(600)
-  .refine((v) => v === "" || /^https?:\/\//i.test(v), "Enter a link starting with http:// or https://");
+  .refine(
+    (v) => v === "" || /^https?:\/\//i.test(v),
+    "Enter a link starting with http:// or https://",
+  );
 
 export const reviewSchema = z.object({
   name: z.string().trim().min(1, "Enter your name").max(120),
@@ -106,7 +109,13 @@ export const reviewSchema = z.object({
   video_url: optionalUrl,
 });
 
-export function ReviewDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
+export function ReviewDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
   const { testimonialCategories } = useSite();
   const [rating, setRating] = useState(5);
   const [busy, setBusy] = useState(false);
@@ -191,11 +200,23 @@ export function ReviewDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="rv-email">Email (not shown publicly) *</Label>
-                <Input id="rv-email" name="email" type="email" maxLength={255} required autoComplete="email" />
+                <Input
+                  id="rv-email"
+                  name="email"
+                  type="email"
+                  maxLength={255}
+                  required
+                  autoComplete="email"
+                />
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="rv-rel">You are the…</Label>
-                <Input id="rv-rel" name="relationship" maxLength={80} placeholder="Bride, groom, guest, client" />
+                <Input
+                  id="rv-rel"
+                  name="relationship"
+                  maxLength={80}
+                  placeholder="Bride, groom, guest, client"
+                />
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="rv-loc">Event & Location</Label>
@@ -203,7 +224,12 @@ export function ReviewDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="rv-date">Event Month & Year</Label>
-                <Input id="rv-date" name="event_date" maxLength={40} placeholder="e.g. December 2026" />
+                <Input
+                  id="rv-date"
+                  name="event_date"
+                  maxLength={40}
+                  placeholder="e.g. December 2026"
+                />
               </div>
             </div>
             <div className="grid gap-1.5">
@@ -234,7 +260,10 @@ export function ReviewDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                     aria-pressed={n === rating}
                     className="rounded p-1"
                   >
-                    <Star className={`h-6 w-6 ${n <= rating ? "fill-gold text-gold" : "text-border"}`} aria-hidden="true" />
+                    <Star
+                      className={`h-6 w-6 ${n <= rating ? "fill-gold text-gold" : "text-border"}`}
+                      aria-hidden="true"
+                    />
                   </button>
                 ))}
               </div>
@@ -250,7 +279,13 @@ export function ReviewDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="rv-video">Video / Reel Link</Label>
-                <Input id="rv-video" name="video_url" type="url" maxLength={600} placeholder="https://" />
+                <Input
+                  id="rv-video"
+                  name="video_url"
+                  type="url"
+                  maxLength={600}
+                  placeholder="https://"
+                />
               </div>
             </div>
             {error && (

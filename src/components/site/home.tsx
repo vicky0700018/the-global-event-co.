@@ -48,7 +48,11 @@ export function HeroSlider() {
   const go = (delta: number) => setIndex((i) => (i + delta + count) % count);
 
   return (
-    <section aria-roledescription="carousel" aria-label={`${brand.name} highlights`} className="relative bg-noir">
+    <section
+      aria-roledescription="carousel"
+      aria-label={`${brand.name} highlights`}
+      className="relative bg-noir"
+    >
       <h1 className="sr-only">
         {brand.name} — {brand.tagline}
       </h1>
@@ -140,12 +144,16 @@ export function StorySection() {
               <div className="card-luxe p-5">
                 <Compass className="h-6 w-6 text-gold-deep" aria-hidden="true" />
                 <h3 className="mt-3 text-lg text-noir">{s.feature1Title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.feature1Text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {s.feature1Text}
+                </p>
               </div>
               <div className="card-luxe p-5">
                 <HeartHandshake className="h-6 w-6 text-gold-deep" aria-hidden="true" />
                 <h3 className="mt-3 text-lg text-noir">{s.feature2Title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.feature2Text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {s.feature2Text}
+                </p>
               </div>
             </div>
           </div>
@@ -166,13 +174,17 @@ export function StorySection() {
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold-ink">
                     {s.missionLabel}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.missionText}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {s.missionText}
+                  </p>
                 </div>
                 <div>
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-gold-ink">
                     {s.visionLabel}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.visionText}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {s.visionText}
+                  </p>
                 </div>
               </div>
             </div>
@@ -221,7 +233,8 @@ export function OfferingsSection() {
             to="/services"
             className="gradient-gold inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-widest text-noir"
           >
-            View All Events ({events.length}) <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            View All Events ({events.length}){" "}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
         <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -303,7 +316,9 @@ export function BeforeAfterSection() {
         <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {beforeAfterStats.map((s, i) => (
             <li key={s.id} className="card-luxe px-4 py-4 text-center">
-              <p className={`font-display text-lg font-semibold ${i % 2 === 0 ? "text-noir" : "text-gold-ink"}`}>
+              <p
+                className={`font-display text-lg font-semibold ${i % 2 === 0 ? "text-noir" : "text-gold-ink"}`}
+              >
                 {s.value}
               </p>
               <p className="mt-1 text-[0.65rem] uppercase tracking-widest text-muted-foreground">
@@ -395,8 +410,20 @@ export function TestimonialsPreview() {
 export function StayConnected() {
   const { contact } = useSite();
   const cards = [
-    { top: "Follow on", label: "Instagram", icon: Instagram, href: contact.instagram, external: true },
-    { top: "Chat directly on", label: "WhatsApp", icon: MessageCircle, href: waHref(contact.whatsapp, contact.whatsappMessage), external: true },
+    {
+      top: "Follow on",
+      label: "Instagram",
+      icon: Instagram,
+      href: contact.instagram,
+      external: true,
+    },
+    {
+      top: "Chat directly on",
+      label: "WhatsApp",
+      icon: MessageCircle,
+      href: waHref(contact.whatsapp, contact.whatsappMessage),
+      external: true,
+    },
   ];
   const cardClass =
     "card-luxe grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-full px-5 py-3 text-left";
@@ -410,12 +437,19 @@ export function StayConnected() {
         />
         <ul className="mt-10 grid gap-4 sm:grid-cols-3">
           <li>
-            <a href={cards[0]!.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+            <a
+              href={cards[0]!.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cardClass}
+            >
               <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-gold">
                 <Instagram className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground">Follow on</span>
+                <span className="block text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground">
+                  Follow on
+                </span>
                 <span className="block truncate font-display text-base text-noir">Instagram</span>
               </span>
               <ArrowUpRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
@@ -427,19 +461,30 @@ export function StayConnected() {
                 <Globe className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground">Explore full</span>
-                <span className="block truncate font-display text-base text-noir">Services & Events</span>
+                <span className="block text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground">
+                  Explore full
+                </span>
+                <span className="block truncate font-display text-base text-noir">
+                  Services & Events
+                </span>
               </span>
               <ArrowUpRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />
             </Link>
           </li>
           <li>
-            <a href={cards[1]!.href} target="_blank" rel="noopener noreferrer" className={cardClass}>
+            <a
+              href={cards[1]!.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cardClass}
+            >
               <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-gold">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground">Chat directly on</span>
+                <span className="block text-[0.6rem] font-semibold uppercase tracking-widest text-muted-foreground">
+                  Chat directly on
+                </span>
                 <span className="block truncate font-display text-base text-noir">WhatsApp</span>
               </span>
               <ArrowUpRight className="h-4 w-4 text-gold-ink" aria-hidden="true" />

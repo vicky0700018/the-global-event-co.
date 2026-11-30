@@ -13,7 +13,9 @@ export const Route = createFileRoute("/api/public/media/$")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data, error } = await supabaseAdmin.storage.from("media").download(path);
         if (error || !data) return new Response("Not found", { status: 404 });
-        if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(data.type))
+        if (
+          !["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"].includes(data.type)
+        )
           return new Response("Not found", { status: 404 });
         return new Response(data, {
           headers: {

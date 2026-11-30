@@ -55,7 +55,9 @@ export function SectionHeading({
       </Tag>
       <span aria-hidden="true" className="gradient-gold mx-auto mt-5 block h-px w-16" />
       {subtitle && (
-        <p className={`mt-5 text-sm leading-relaxed sm:text-base ${light ? "text-cream/80" : "text-muted-foreground"}`}>
+        <p
+          className={`mt-5 text-sm leading-relaxed sm:text-base ${light ? "text-cream/80" : "text-muted-foreground"}`}
+        >
           {subtitle}
         </p>
       )}
@@ -63,7 +65,15 @@ export function SectionHeading({
   );
 }
 
-export function PageBanner({ header, chips, children }: { header: PageHeader; chips?: string[]; children?: ReactNode }) {
+export function PageBanner({
+  header,
+  chips,
+  children,
+}: {
+  header: PageHeader;
+  chips?: string[];
+  children?: ReactNode;
+}) {
   return (
     <section className="relative isolate overflow-hidden bg-noir">
       <img
@@ -77,12 +87,16 @@ export function PageBanner({ header, chips, children }: { header: PageHeader; ch
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-noir/70 via-noir/55 to-noir/85" />
       <div className="mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 sm:py-24 lg:py-28">
         <p className="eyebrow text-gold">{header.eyebrow}</p>
-        <h1 className="mt-4 text-4xl leading-tight text-ivory sm:text-5xl lg:text-6xl">{header.title}</h1>
+        <h1 className="mt-4 text-4xl leading-tight text-ivory sm:text-5xl lg:text-6xl">
+          {header.title}
+        </h1>
         <span aria-hidden="true" className="gradient-gold mx-auto mt-6 block h-px w-20" />
         <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-cream/85 sm:text-base">
           {header.subtitle}
         </p>
-        {children && <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>}
+        {children && (
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>
+        )}
         {chips && chips.length > 0 && (
           <ul className="mt-8 flex flex-wrap justify-center gap-2">
             {chips.map((c) => (
@@ -100,7 +114,15 @@ export function PageBanner({ header, chips, children }: { header: PageHeader; ch
   );
 }
 
-export function GoldButton({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
+export function GoldButton({
+  href,
+  children,
+  external = false,
+}: {
+  href: string;
+  children: ReactNode;
+  external?: boolean;
+}) {
   return (
     <a
       href={href}
@@ -112,7 +134,15 @@ export function GoldButton({ href, children, external = false }: { href: string;
   );
 }
 
-export function OutlineButton({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
+export function OutlineButton({
+  href,
+  children,
+  external = false,
+}: {
+  href: string;
+  children: ReactNode;
+  external?: boolean;
+}) {
   return (
     <a
       href={href}
@@ -188,7 +218,17 @@ export function CtaBand() {
   );
 }
 
-export function FaqSection({ items, eyebrow = "Frequently Asked Questions", title = "Everything You Need to Know", subtitle }: { items: Faq[]; eyebrow?: string; title?: string; subtitle?: string }) {
+export function FaqSection({
+  items,
+  eyebrow = "Frequently Asked Questions",
+  title = "Everything You Need to Know",
+  subtitle,
+}: {
+  items: Faq[];
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+}) {
   const { contact } = useSite();
   return (
     <section className="section-pad bg-cream/60">
@@ -226,7 +266,9 @@ export function FaqSection({ items, eyebrow = "Frequently Asked Questions", titl
         )}
         <div className="mt-10 rounded-3xl border border-border bg-card p-6 text-center shadow-soft">
           <h3 className="text-lg text-noir">Have a specific question about your event?</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Talk directly with {contact.contactPerson}.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Talk directly with {contact.contactPerson}.
+          </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <a
               href={waHref(contact.whatsapp, contact.whatsappMessage)}
@@ -323,7 +365,9 @@ export function FeatureCard({ item, index }: { item: Feature; index?: number }) 
           </span>
         )}
         {index !== undefined && item.badge && (
-          <span className="font-display text-2xl text-gold/70">{String(index + 1).padStart(2, "0")}</span>
+          <span className="font-display text-2xl text-gold/70">
+            {String(index + 1).padStart(2, "0")}
+          </span>
         )}
       </div>
       <h3 className="mt-4 text-xl text-noir">{item.title}</h3>
