@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796043321063,
+      "tag": "0000_create_site_cms",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796043429079,
+      "tag": "0001_media_storage_policies",
+      "breakpoints": true
+    }
+  ]
+}
